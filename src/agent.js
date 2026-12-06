@@ -142,13 +142,14 @@ function ruleRespond(session, text) {
     const hit = SERVICE_WORDS.find(([re]) => re.test(t));
     if (hit) { const s = svc[hit[1]]; parts.push(bn ? `${s.nameBn} এর খরচ ${s.price.replace("from", "শুরু")}।` : `${s.name} costs ${s.price}.`); }
     else parts.push(bn ? `কনসালটেশন ৫০০ টাকা, স্কেলিং ১৫০০ টাকা, ফিলিং ২০০০ টাকা থেকে, রুট ক্যানেল ৮০০০ টাকা থেকে।` : `A consultation is ৳500, cleaning ৳1,500, fillings from ৳2,000 and root canal from ৳8,000.`);
-  } else if (/service|treat|offer|do you|সেবা|চিকিৎসা|কি কি/.test(t)) {
+  } else if (/service|treatment|what do you (offer|do)|সেবা|চিকিৎসা|কি কি/.test(t)) {
     parts.push(bn ? "আমরা চেক-আপ, স্কেলিং, ফিলিং, রুট ক্যানেল, হোয়াইটেনিং, দাঁত তোলা, ব্রেসেস আর শিশুদের চিকিৎসা করি।" : "We offer check-ups, cleaning, fillings, root canal, whitening, extractions, braces and kids care.");
   }
   if (/where|location|address|কোথায়|ঠিকানা/.test(t)) parts.push(bn ? `আমাদের ক্লিনিক ${BUSINESS.areaBn}।` : `We are in ${BUSINESS.area}.`);
   if (/pay|bkash|nagad|card|পেমেন্ট|বিকাশ|নগদ/.test(t)) parts.push(bn ? "ক্যাশ, কার্ড, বিকাশ আর নগদ নেওয়া হয়।" : "We accept cash, card, bKash and Nagad.");
   if (/doctor|dentist|ডাক্তার/.test(t)) parts.push(bn ? "আমাদের ডাক্তার ড. এ. রহমান আর ড. এস. আক্তার।" : "Our dentists are Dr. A. Rahman and Dr. S. Akter.");
   if (/pain|hurt|ache|ব্যথা|ব্যাথা/.test(t)) parts.push(bn ? "দুঃখিত শুনে। জরুরি হলে খোলার সময়ে ৩০ মিনিটের মধ্যে আমরা কল করি।" : "Sorry to hear that. For urgent pain we call back within 30 minutes during opening hours.");
+  if (/thank|ধন্যবাদ/.test(t) && !parts.length && !got.name && !got.phone) parts.push(bn ? "আপনাকেও ধন্যবাদ! আর কিছু জানতে চাইলে বলুন।" : "You're welcome! Anything else I can help with?");
   if (/^(hi|hello|hey|salam|assalam)|হ্যালো|সালাম|আসসালাম/.test(t) && !parts.length) parts.push(bn ? `${BUSINESS.nameBn}-এ স্বাগতম!` : `Welcome to ${BUSINESS.name}!`);
 
   // Slot filling
