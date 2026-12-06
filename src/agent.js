@@ -127,6 +127,12 @@ function extract(text, askedFor) {
   return lead;
 }
 
+function needBn(need) {
+  const s = BUSINESS.services.find((x) => x.name === need);
+  if (s) return s.nameBn;
+  return { Appointment: "অ্যাপয়েন্টমেন্ট", "Toothache (urgent)": "দাঁতে ব্যথা (জরুরি)" }[need] || need;
+}
+
 function ruleRespond(session, text) {
   const bn = session.lang === "bn" || hasBangla(text);
   const t = toAsciiDigits(text).toLowerCase();
@@ -164,10 +170,11 @@ function ruleRespond(session, text) {
     else if (!prev.confirmed) {
       lead.confirmed = true;
       ask = bn
-        ? `ধন্যবাদ ${lead.name}! ${lead.need}${lead.preferredTime ? ", " + lead.preferredTime : ""}। আমাদের টিম শিগগির যোগাযোগ করে কনফার্ম করবে।`
+        ? `ধন্যবাদ ${lead.name}! ${needBn(lead.need)}${lead.preferredTime ? ", " + lead.preferredTime : ""}। আমাদের টিম শিগগির যোগাযোগ করে কনফার্ম করবে।`
         : `Thank you, ${lead.name}! I've noted ${lead.need}${lead.preferredTime ? " for " + lead.preferredTime : ""}. Our team will contact you shortly to confirm.`;
     }
   }
+  if (ask && !parts.length && askedFor === "name") parts.push(bn ? "অবশ্যই!" : "Sure!");
   if (ask) parts.push(ask);
   if (!parts.length) parts.push(bn ? "আমি সময়, দাম, সেবা বা অ্যাপয়েন্টমেন্ট নিয়ে সাহায্য করতে পারি। কী জানতে চান?" : "I can help with opening hours, prices, services or an appointment. What would you like to know?");
   session.askedFor = askedFor;

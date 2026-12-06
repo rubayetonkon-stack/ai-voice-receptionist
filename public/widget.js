@@ -4,11 +4,11 @@
     en: { greet: "Hi, I'm Mira, the AI receptionist at BrightSmile Dental Care. Ask me about prices, opening hours or booking a visit. Tap the mic and talk, or type below.",
       ph: "Or type your question…", listening: "Listening… speak now", thinking: "Thinking…", speaking: "Speaking… (tap mic to interrupt)", idle: "Tap the mic and talk",
       noStt: "Voice input isn't supported in this browser. Please type, or use Chrome / Edge.", sugg: ["What are your opening hours?", "How much is teeth cleaning?", "I want to book an appointment"],
-      cap: { name: "Name", phone: "Phone", email: "Email", need: "Need", preferredTime: "Time" }, noVoice: "No voice for this language on this device; replies are shown as text.", sub: "Online · English" },
+      cap: { name: "Name", phone: "Phone", email: "Email", need: "Need", preferredTime: "Time" }, noVoice: "No voice for this language on this device; replies are shown as text.", sub: "Mira · Online · EN" },
     bn: { greet: "আসসালামু আলাইকুম! আমি মিরা, ব্রাইটস্মাইল ডেন্টাল কেয়ারের এআই রিসেপশনিস্ট। দাম, খোলার সময় বা অ্যাপয়েন্টমেন্ট নিয়ে জিজ্ঞেস করুন। মাইকে চাপ দিয়ে কথা বলুন, বা নিচে লিখুন।",
       ph: "অথবা এখানে লিখুন…", listening: "শুনছি… এখন বলুন", thinking: "ভাবছি…", speaking: "বলছি… (থামাতে মাইকে চাপুন)", idle: "মাইকে চাপ দিয়ে কথা বলুন",
       noStt: "এই ব্রাউজারে ভয়েস ইনপুট নেই। লিখে পাঠান, বা Chrome / Edge ব্যবহার করুন।", sugg: ["আপনারা কখন খোলা থাকেন?", "স্কেলিং করাতে কত টাকা লাগে?", "আমি অ্যাপয়েন্টমেন্ট নিতে চাই"],
-      cap: { name: "নাম", phone: "ফোন", email: "ইমেইল", need: "প্রয়োজন", preferredTime: "সময়" }, noVoice: "এই ডিভাইসে বাংলা ভয়েস নেই; উত্তর লেখা হিসেবে দেখানো হচ্ছে।", sub: "Online · বাংলা" },
+      cap: { name: "নাম", phone: "ফোন", email: "ইমেইল", need: "প্রয়োজন", preferredTime: "সময়" }, noVoice: "এই ডিভাইসে বাংলা ভয়েস নেই; উত্তর লেখা হিসেবে দেখানো হচ্ছে।", sub: "মিরা · অনলাইন · বাংলা" },
   };
   const state = { lang: localStorage.getItem("vw_lang") || "en", sid: sessionStorage.getItem("vw_sid") || "", muted: false, listening: false, busy: false, voiceMode: false, started: false };
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
