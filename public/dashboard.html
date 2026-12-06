@@ -44,9 +44,9 @@ function render(){
   document.getElementById("kTotal").textContent=data.length;
   document.getElementById("kNew").textContent=data.filter(l=>l.status==="New lead").length;
   document.getElementById("kAppt").textContent=data.filter(l=>l.preferredTime||/appoint|book/i.test(l.need)).length;
-  document.getElementById("kBn").textContent=data.filter(l=>l.lang==="bn").length;
+  document.getElementById("kBn").textContent=data.filter(l=>(l.langs||[l.lang]).includes("bn")).length;
   const rows=document.getElementById("rows");
-  rows.innerHTML=data.length?data.map(l=>`<tr class="lead ${l.id===sel?"sel":""}" data-id="${l.id}"><td>${ago(l.updatedAt)}</td><td><b>${esc(l.name||"—")}</b><span class="lang">${l.lang==="bn"?"বাংলা":"EN"}</span></td><td>${esc(l.phone||"")}${l.phone&&l.email?"<br>":""}${esc(l.email||"")}</td><td>${esc(l.need||"—")}</td><td>${esc(l.preferredTime||"—")}</td><td><span class="pill ${l.status==="New lead"?"new":"partial"}">${esc(l.status)}</span></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No leads yet.</td></tr>`;
+  rows.innerHTML=data.length?data.map(l=>`<tr class="lead ${l.id===sel?"sel":""}" data-id="${l.id}"><td>${ago(l.updatedAt)}</td><td><b>${esc(l.name||"—")}</b><span class="lang">${(l.langs||[l.lang]).map(x=>x==="bn"?"বাংলা":"EN").join(" + ")}</span></td><td>${esc(l.phone||"")}${l.phone&&l.email?"<br>":""}${esc(l.email||"")}</td><td>${esc(l.need||"—")}</td><td>${esc(l.preferredTime||"—")}</td><td><span class="pill ${l.status==="New lead"?"new":"partial"}">${esc(l.status)}</span></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No leads yet.</td></tr>`;
   rows.querySelectorAll("tr.lead").forEach(tr=>tr.onclick=()=>{sel=tr.dataset.id;render()});
   const l=data.find(x=>x.id===sel)||null;const d=document.getElementById("detail");
   if(!l){d.innerHTML='<div class="empty">Select a lead to see the summary and transcript.</div>';return}

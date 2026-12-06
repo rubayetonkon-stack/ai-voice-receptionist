@@ -70,7 +70,8 @@ export const server = http.createServer(async (req, res) => {
       let lead = null;
       if (pub.name || pub.phone || pub.email) {
         lead = leads.get(sid) || { id: sid, createdAt: new Date().toISOString(), source: "website voice widget" };
-        Object.assign(lead, pub, { lang: session.lang, summary: out.summary || lead.summary || "", status: leadStatus(pub), transcript: session.messages.slice(-20), updatedAt: new Date().toISOString() });
+        const langs = [...new Set([...(lead.langs || []), session.lang])];
+        Object.assign(lead, pub, { lang: session.lang, langs, summary: out.summary || lead.summary || "", status: leadStatus(pub), transcript: session.messages.slice(-20), updatedAt: new Date().toISOString() });
         leads.set(sid, lead);
       }
       if (sessions.size > 2000) sessions.delete(sessions.keys().next().value);

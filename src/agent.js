@@ -139,6 +139,8 @@ function ruleRespond(session, text) {
   const prev = session.lead || {};
   const got = extract(text, session.askedFor);
   if (got.need === "Appointment" && prev.need && prev.need !== "Appointment") delete got.need;
+  // A later price question should not replace the need the visitor already asked for, unless they ask to book it.
+  if (got.need && prev.need && prev.need !== "Appointment" && !/appoint|book|instead|change|অ্যাপয়েন্টমেন্ট|বুক|বদল/i.test(text)) delete got.need;
   const lead = { ...prev, ...got };
   const parts = [];
 
