@@ -1,0 +1,10 @@
+{
+  "name": "ai-voice-receptionist",
+  "version": "1.0.0",
+  "description": "AI Voice Receptionist demo: a voice chat widget for a sample dental clinic website that answers FAQs out loud and collects visitor details (English + Bangla).",
+  "type": "module",
+  "private": true,
+  "main": "src/server.js",
+  "engines": { "node": ">=18.18" },
+  "scripts": { "start": "node src/server.js", "test": "node scripts/test.mjs" }
+}

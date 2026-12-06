@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leads / Customers · AI Voice Receptionist demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦷</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{background:#f1f5f9}.wrap{padding:26px 4vw}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:26px}.top p{margin:4px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.kpi small{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.05em}.kpi b{display:block;font-size:30px;margin-top:4px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h3{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;background:#f8fafc}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}tr.lead{cursor:pointer}tr.lead:hover,tr.lead.sel{background:#f0fdfa}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}.pill.new{background:#dcfce7;color:#166534}.pill.partial{background:#fef3c7;color:#92400e}
+.lang{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:4px}
+.detail{padding:14px 16px;font-size:14px}.detail .sum{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.tr{display:flex;flex-direction:column;gap:7px;max-height:420px;overflow:auto}.tr .msg{font-size:13px;max-width:92%}
+.live{font-size:12px;color:#16a34a;font-weight:600}.live::before{content:"● "}
+.empty{padding:30px;color:var(--muted);text-align:center}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="demo-bar">Demo dashboard with fictional sample data. Leads appear here when a visitor talks to the voice receptionist. · <a href="/">← Back to the clinic website</a></div>
+<header class="site"><div class="logo"><div class="tooth">🦷</div>BrightSmile · Leads / Customers</div><nav><a href="/">Website</a><a class="cta" href="/">Try the voice widget</a></nav></header>
+<div class="wrap">
+  <div class="top"><div><h1>Leads / Customers</h1><p>Visitor details collected by the AI Voice Receptionist, with a conversation summary.</p></div><span class="live">Live · updates every 3 s</span></div>
+  <div class="kpis"><div class="kpi"><small>Total leads</small><b id="kTotal">0</b></div><div class="kpi"><small>Complete (name + contact + need)</small><b id="kNew">0</b></div><div class="kpi"><small>Appointment requests</small><b id="kAppt">0</b></div><div class="kpi"><small>Bangla conversations</small><b id="kBn">0</b></div></div>
+  <div class="layout">
+    <div class="card"><h3>Captured leads <span style="color:var(--muted);font-weight:500;font-size:12px">Click a row for the transcript</span></h3>
+      <table><thead><tr><th>Received</th><th>Customer</th><th>Contact</th><th>Need</th><th>Preferred time</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="card"><h3>Conversation</h3><div class="detail" id="detail"><div class="empty">Select a lead to see the summary and transcript.</div></div></div>
+  </div>
+</div>
+<script>
+let data=[],sel=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"};
+function render(){
+  document.getElementById("kTotal").textContent=data.length;
+  document.getElementById("kNew").textContent=data.filter(l=>l.status==="New lead").length;
+  document.getElementById("kAppt").textContent=data.filter(l=>l.preferredTime||/appoint|book/i.test(l.need)).length;
+  document.getElementById("kBn").textContent=data.filter(l=>l.lang==="bn").length;
+  const rows=document.getElementById("rows");
+  rows.innerHTML=data.length?data.map(l=>`<tr class="lead ${l.id===sel?"sel":""}" data-id="${l.id}"><td>${ago(l.updatedAt)}</td><td><b>${esc(l.name||"—")}</b><span class="lang">${l.lang==="bn"?"বাংলা":"EN"}</span></td><td>${esc(l.phone||"")}${l.phone&&l.email?"<br>":""}${esc(l.email||"")}</td><td>${esc(l.need||"—")}</td><td>${esc(l.preferredTime||"—")}</td><td><span class="pill ${l.status==="New lead"?"new":"partial"}">${esc(l.status)}</span></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No leads yet.</td></tr>`;
+  rows.querySelectorAll("tr.lead").forEach(tr=>tr.onclick=()=>{sel=tr.dataset.id;render()});
+  const l=data.find(x=>x.id===sel)||null;const d=document.getElementById("detail");
+  if(!l){d.innerHTML='<div class="empty">Select a lead to see the summary and transcript.</div>';return}
+  d.innerHTML=`<div class="sum"><b>Summary:</b> ${esc(l.summary||"—")}<br><small style="color:var(--muted)">Source: ${esc(l.source||"")}</small></div>`+
+   (l.transcript&&l.transcript.length?`<div class="tr">${l.transcript.map(m=>`<div class="msg ${m.role==="visitor"?"visitor":"agent"}">${esc(m.text)}</div>`).join("")}</div>`:'<div class="empty">Sample lead (no transcript stored).</div>');
+}
+async function load(){try{const r=await fetch("/api/leads");const j=await r.json();data=j.leads||[];if(!sel&&data[0])sel=data[0].id;render()}catch{}}
+load();setInterval(load,3000);
+</script>
+</body></html>
